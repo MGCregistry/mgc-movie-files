@@ -13,28 +13,34 @@
     min-width: 76px;
     min-height: 76px;
     border-radius: 50%;
-    overflow: visible;
+    overflow: hidden;
     padding: 5px;
-    background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(15,18,26,0.92) 72%);
+    background: #0d1017;
     border: 2px solid rgba(255, 255, 255, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .coin-capsule::before,
   .coin-capsule::after {
     content: "";
     position: absolute;
-    inset: -3px;
+    inset: 0;
     border-radius: 50%;
-    border: 7px solid transparent;
+    background: conic-gradient(
+      from 33deg,
+      rgba(241, 245, 249, 0.92) 0deg 24deg,
+      transparent 24deg 90deg,
+      rgba(241, 245, 249, 0.92) 90deg 114deg,
+      transparent 114deg 180deg,
+      rgba(241, 245, 249, 0.92) 180deg 204deg,
+      transparent 204deg 270deg,
+      rgba(241, 245, 249, 0.92) 270deg 294deg,
+      transparent 294deg 360deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%);
+    mask: radial-gradient(circle, transparent 58%, #000 60%);
     pointer-events: none;
     z-index: 3;
-  }
-  .coin-capsule::before {
-    border-top-color: rgba(241, 245, 249, 0.85);
-    border-bottom-color: rgba(241, 245, 249, 0.85);
-    transform: rotate(45deg);
   }
   .coin-capsule::after {
     border-left-color: rgba(241, 245, 249, 0.85);
@@ -292,11 +298,11 @@
   background: linear-gradient(180deg, #F9FAFB 0%, #FAFAF7 50%, #FCFAF4 100%);
 "></div>
 
-   css
+   
 .wp-block-image { margin: 24px auto; text-align: center; }
 .wp-block-image img { max-width: 100%; height: auto; border-radius: 10px; border: 2px solid #FFD700; } 
-<!-- wp:image {"id":138,"sizeSlug":"large","linkDestination":"none"} -->
+ {"id":138,"sizeSlug":"large","linkDestination":"none"} -->
 <figure class="wp-block-image size-large"><img src="https://mgcmovies.com/wp-content/uploads/2026/10/IMG_0240-1024x595.jpeg" alt="" class="wp-image-138"/></figure>
-<!-- /wp:image -->
 
+<img src="https://mgcmovies.com" alt="MGC Judicial Gavel Seal" style="width: 100%; max-width: 480px; display: block; margin: 28px auto 14px auto; border: 2px solid #FFD700; border-radius: 10px;">
 <p>© 2026 MOVIE GRADING CONSENSUS. All Sovereign Rights Reserved.</p>
