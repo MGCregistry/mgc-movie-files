@@ -51,7 +51,19 @@
     transform: rotate(45deg);
   }
 
-  body { background: #070709; color: #f4f4f6; font-family: -apple-system, sans-serif; padding: 14px; }
+  html, body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top center, #241c10 0%, #0d0d12 45%, #050507 100%) !important;
+    color: #f4f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    padding: 16px 14px 48px 14px;
+  }
+  html, body { min-height: 100vh; margin: 0; background: radial-gradient(circle at top center, #241c10 0%, #0d0d12 45%, #050507 100%) !important; color: #f4f4f6; font-family: -apple-system, sans-serif; }
+  body { padding: 14px; }
   .mgc-shell { max-width: 680px; margin: 0 auto; }
   .hero-card { background: #14141a; border: 1px solid #FFD700; border-radius: 14px; padding: 16px; margin-bottom: 20px; text-align: center; }
   .hero-banner { width: 100%; border-radius: 10px; margin-bottom: 12px; }
@@ -69,7 +81,12 @@
   .tier-ms60 { --slab-color: #FBBF24; --label-bg: linear-gradient(90deg, #78350F, #D97706); --coin-filter: saturate(1.2) brightness(1.02); }
   .tier-au { --slab-color: #CBD5E1; --label-bg: linear-gradient(90deg, #334155, #94A3B8); --coin-filter: grayscale(1) brightness(1.22) contrast(1.15); }
   .tier-xf { --slab-color: #E07A3F; --label-bg: linear-gradient(90deg, #5C220B, #C2410C); --coin-filter: sepia(0.85) hue-rotate(-25deg) saturate(1.8) brightness(0.95); }
- </style>
+  .tier-vf { --slab-color: #FF3B00; --label-bg: linear-gradient(90deg, #7F1D1D, #EA580C); --coin-filter: sepia(1) hue-rotate(-48deg) saturate(3.2) brightness(0.95); }
+  .tier-f { --slab-color: #3B82F6; --label-bg: linear-gradient(90deg, #1E3A8A, #2563EB); --coin-filter: sepia(1) hue-rotate(175deg) saturate(2.8) brightness(0.95); }
+  .tier-g { --slab-color: #22C55E; --label-bg: linear-gradient(90deg, #14532D, #16A34A); --coin-filter: sepia(1) hue-rotate(85deg) saturate(2.5) brightness(0.95); }
+  .tier-po1 { --slab-color: #B91C1C; --label-bg: linear-gradient(90deg, #2B0909, #B91C1C); --coin-filter: sepia(1) hue-rotate(-52deg) saturate(3.6) brightness(0.62) contrast(1.4); }
+  .tier-tech { --slab-color: #E2E8F0; --label-bg: linear-gradient(90deg, #0F172A, #475569); --coin-filter: grayscale(1) brightness(1.32) contrast(1.25); }
+</style>
 </head>
 <body>
 <div class="mgc-shell">
@@ -149,7 +166,6 @@
   </a>
   
 <div style="
-  position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
