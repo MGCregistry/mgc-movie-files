@@ -47,11 +47,13 @@
     border-right-color: rgba(241, 245, 249, 0.85);
     transform: rotate(45deg);
   }
-  .coin-disc {
+   .coin-disc {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
+    object-position: var(--coin-pos, center center);
+    transform: scale(var(--coin-zoom, 1));
     display: block;
     filter: var(--coin-filter, none);
   }
@@ -301,13 +303,13 @@
    
  
 
-<div class="photo-stack">
-  <img src="../IMG_0240.jpeg" alt="MGC Judicial Gavel" class="vault-photo">
-</div>
+css
+  .tier-po1 { --slab-color: #B91C1C; --label-bg: linear-gradient(90deg, #2B0909, #B91C1C); --coin-filter: grayscale(0.35) sepia(1) hue-rotate(-52deg) saturate(4.2) brightness(0.55) contrast(1.55); --coin-pos: 52% 50%; --coin-zoom: 1.08; }
+<img src="../IMG_0240.jpeg" alt="MGC Judicial Gavel" style="width: 100%; max-width: 480px; display: block; margin: 24px auto 14px auto; border: 2px solid #FFD700; border-radius: 10px;">
+
 <p style="text-align: center; font-size: 14px; color: #9ca3af; margin-top: 15px;">• © 2026 MOVIE GRADING CONSENSUS. All Sovereign Rights Reserved.</p>
   <p style="text-align: center; margin-top: 8px;">
   <a href="https://mgcmovies.com" style="color: #50CC7A; text-decoration: none; font-weight: bold; font-size: 14px; letter-spacing: 0.05em;">mgcmovies.com</a>
 </p>
-</div>
 </body>
 </html>
