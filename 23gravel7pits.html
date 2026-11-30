@@ -62,7 +62,30 @@
     filter: var(--coin-filter, none);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
   }
-  <div class="hero-card">
+
+  body { background: #070709; color: #f4f4f6; font-family: -apple-system, sans-serif; padding: 14px; }
+  .mgc-shell { max-width: 680px; margin: 0 auto; }
+  .hero-card { background: #14141a; border: 1px solid #FFD700; border-radius: 14px; padding: 16px; margin-bottom: 20px; text-align: center; }
+  .hero-banner { width: 100%; border-radius: 10px; margin-bottom: 12px; }
+  .hero-title { font-size: 24px; font-weight: 900; color: #FFD700; margin-bottom: 6px; }
+  .hero-sub { font-size: 15px; font-weight: 700; color: #e5e7eb; margin-bottom: 10px; }
+  .hero-desc { font-size: 14px; color: #cbd5e1; text-align: left; }
+  a.pcgs-slab { display: block; text-decoration: none; color: inherit; background: #121318; border: 2px solid var(--slab-color); border-radius: 14px; margin-bottom: 16px; overflow: hidden; }
+  .slab-label { background: var(--label-bg); color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; font-weight: 900; font-size: 13px; }
+  .slab-grade-pill { background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 6px; font-size: 12px; }
+  .slab-body { display: flex; align-items: center; gap: 14px; padding: 14px; }
+  .slab-info h2 { font-size: 17px; font-weight: 800; color: #fff; margin: 0 0 4px 0; }
+  .slab-info p { font-size: 14px; color: #cbd5e1; margin: 0 0 6px 0; }
+  .slab-featured { font-size: 13px; font-weight: 700; color: var(--slab-color); }
+  .tier-ms70 { --slab-color: #FFD700; --label-bg: linear-gradient(90deg, #854D0E, #F59E0B); --coin-filter: saturate(1.35) brightness(1.08); }
+  .tier-ms60 { --slab-color: #FBBF24; --label-bg: linear-gradient(90deg, #78350F, #D97706); --coin-filter: saturate(1.2) brightness(1.02); }
+  .tier-au { --slab-color: #CBD5E1; --label-bg: linear-gradient(90deg, #334155, #94A3B8); --coin-filter: grayscale(1) brightness(1.22) contrast(1.15); }
+  .tier-xf { --slab-color: #E07A3F; --label-bg: linear-gradient(90deg, #5C220B, #C2410C); --coin-filter: sepia(0.85) hue-rotate(-25deg) saturate(1.8) brightness(0.95); }
+ </style>
+</head>
+<body>
+<div class="mgc-shell">
+ <div class="hero-card">
     <img src="https://mgcmovies.com" alt="MGC High Court Banner" class="hero-banner">
     <div class="hero-title">MGC MOVIE GRADING CONSENSUS™</div>
     <div class="hero-sub">The World's Only Objective, Numismatic Film Registry</div>
@@ -77,7 +100,7 @@
     </div>
     <div class="slab-body">
       <div class="coin-capsule">
-        <img src="https://github.io" alt="MS-70 Gold Coin" class="coin-disc">
+        <img src="https://github.io/IMG_0239 2.JPG" alt="MS-70 Gold Coin" class="coin-disc">
       </div>
       <div class="slab-info">
         <h2>Sovereign Pristine Standard</h2>
@@ -95,7 +118,7 @@
     </div>
     <div class="slab-body">
       <div class="coin-capsule">
-        <img src="https://github.io" alt="Mint State Gold Coin" class="coin-disc">
+        <img src="https://github.io/IMG_0239 2.JPG" alt="Mint State Gold Coin" class="coin-disc">
       </div>
       <div class="slab-info">
         <h2>Brilliant Uncirculated Vault</h2>
