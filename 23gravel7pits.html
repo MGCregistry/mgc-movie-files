@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- wp:image {"id":134,"sizeSlug":"large","linkDestination":"none"} -->
 <figure class="wp-block-image size-large"><img src="https://mgcmovies.com/wp-content/uploads/2026/10/IMG_0239-1024x558.jpeg" alt="" class="wp-image-134"/></figure>
 <!-- /wp:image -->
@@ -19,21 +24,31 @@
 <!-- /wp:paragraph -->
  <!-- wp:html -->
 <style>
-.coin-capsule {
+  .coin-capsule {
     position: relative;
     flex-shrink: 0;
     width: 76px;
     height: 76px;
+    min-width: 76px;
+    min-height: 76px;
     border-radius: 50%;
     padding: 5px;
     background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(15,18,26,0.92) 72%);
     border: 2px solid rgba(255, 255, 255, 0.28);
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9), 0 4px 12px rgba(0, 0, 0, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  /* The 4 Prongs Gripping the Coin Reed */
+  .coin-disc {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    filter: var(--coin-filter, none);
+  }
+
+ 
   .coin-capsule::before,
   .coin-capsule::after {
     content: "";
@@ -53,14 +68,6 @@
     border-left-color: rgba(226, 232, 240, 0.65);
     border-right-color: rgba(226, 232, 240, 0.65);
     transform: rotate(45deg);
-  }
-  .coin-disc {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    filter: var(--coin-filter, none);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
   }
 
   body { background: #070709; color: #f4f4f6; font-family: -apple-system, sans-serif; padding: 14px; }
@@ -100,7 +107,6 @@
     </div>
     <div class="slab-body">
       <div class="coin-capsule">
-      html
 <img src="images/IMG_0239 2.JPG" alt="MGC Coin" class="coin-disc">
      </div>
       <div class="slab-info">
