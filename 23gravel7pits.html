@@ -86,11 +86,11 @@
   .tier-ms70 { --slab-color: #FFF8DC; --label-bg: linear-gradient(90deg, #D4AF37, #F5E6A3); --coin-filter: none; --coin-x: -1.5px; --coin-y: +0.8px; --coin-zoom: 1.14; }
   .tier-au { --slab-color: #CBD5E1; --label-bg: linear-gradient(90deg, #334155, #94A3B8); --coin-filter: none; --coin-x: -1.5px; --coin-y: +0.8px; --coin-zoom: 1.14; }
   .tier-ms60 { --slab-color: #FFD700; --label-bg: linear-gradient(90deg, #E0BC00, #B89600, #F59E0B); --coin-filter: sepia(0.85) saturate(2.6) brightness(1.5) contrast(1.12); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-xf { --slab-color: #E07A3F; --label-bg: linear-gradient(90deg, #D17979, #FFB78C); --coin-filter: sepia(1) hue-rotate(-22deg) saturate(3.3) hue-rotate (-8deg) brightness(1.16) contrast(1.14); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
+  .tier-xf { --slab-color: #E07A3F; --label-bg: linear-gradient(90deg, #D17979, #FFB78C); --coin-filter: sepia(.65) hue-rotate(-28deg) saturate(3.6) hue-rotate (-28deg) brightness(1.18) contrast(1.38); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-vf { --slab-color: #FF3B00; --label-bg: linear-gradient(90deg, #FF6B1A, #FF1011); --coin-filter: sepia(1) hue-rotate(-24deg) saturate(4.2) brightness(1.02) contrast(1.15); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-f { --slab-color: #3B82F6; --label-bg: linear-gradient(90deg, #1E3A8A, #2563EB); --coin-filter: sepia(1) hue-rotate(175deg) saturate(2.8) brightness(1.1); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-g { --slab-color: #22C55E; --label-bg: linear-gradient(90deg, #14532D, #16A34A); --coin-filter: sepia(1) hue-rotate(85deg) saturate(2.5) brightness(0.95); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-po1 { --slab-color: #B91C1C; --label-bg: linear-gradient(90deg, #2B0909, #B91C1C); --coin-filter: sepia(1) hue-rotate(-46deg) saturate(4.5) brightness(0.78) contrast(1.4); --coin-pos: 55% 40%; --coin-zoom: 1.15; }
+  .tier-po1 { --slab-color: #B91C1C; --label-bg: linear-gradient(90deg, #2B0909, #B91C1C); --coin-filter: sepia(1) hue-rotate(-48deg) saturate(5) brightness(0.78) contrast(1.4); --coin-pos: 55% 40%; --coin-zoom: 1.15; }
   .tier-tech { --slab-color: #E2E8F0; --label-bg: linear-gradient(90deg, #0F172A, #475569); --coin-filter: grayscale(1) brightness(1.32) contrast(1.25); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-court { --slab-color: #D4AF37; --label-bg: linear-gradient(45deg, #000000 0%, #FFABAB 100%); --coin-filter: sepia(1) hue-rotate(-48deg) saturate(2.4) brightness(0.95); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-appeals { --slab-color: #FF0000; --label-bg: linear-gradient(90deg, #000000 0%, #6B0000 55%, #DC2626 100%); --coin-filter: grayscale(0.4) sepia(1) hue-rotate(-52deg) saturate(4.2) brightness(0.68) contrast(1.55); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
@@ -98,7 +98,11 @@
 </style> 
 </head>
 <body>
-<div class="mgc-shell">
+background:
+  radial-gradient(ellipse 65% 38% at 22% 0%, rgba(255, 232, 163, 0.14) 0%, rgba(212, 175, 55, 0.04) 45%, transparent 75%),
+  radial-gradient(ellipse 65% 38% at 78% 0%, rgba(255, 232, 163, 0.14) 0%, rgba(212, 175, 55, 0.04) 45%, transparent 75%),
+  linear-gradient(180deg, #16181F 0%, #0D0F14 38%, #07080B 100%);
+  <div class="mgc-shell">
  <div class="hero-card">
     <img src="images/mgclogo.JPG" alt="MGC High Court Banner" class="hero-banner">
     <div class="hero-title">MGC MOVIE GRADING CONSENSUS™</div>
