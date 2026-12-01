@@ -113,10 +113,10 @@
   .tier-vf { --slab-color: #FF3B00; --label-bg: linear-gradient(90deg, #FF6B1A, #FF1011); --coin-filter: hue-rotate(-26deg) saturate(3.1) brightness(1.18) contrast(1.32); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-f { --slab-color: #3B82F6; --label-bg: linear-gradient(90deg, #1E3A8A, #2563EB); --coin-filter: sepia(1) hue-rotate(178deg) saturate(3.4) brightness(1.05) contrast(1.38); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-g { --slab-color: #22C55E; --label-bg: linear-gradient(90deg, #14532D, #16A34A); --coin-filter: sepia(1) hue-rotate(115deg) saturate(3.2) brightness(1.05) contrast(1.38); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-po1 { --slab-color: #B91C1C; --label-bg: linear-gradient(90deg, #2B0909, #B91C1C); --coin-filter: sepia(1) hue-rotate(-56deg) saturate(6) brightness(0.62) contrast(1.85); --coin-pos: 55% 40%; --coin-zoom: 1.15; }
+  .tier-po1 { --slab-color: #B91C1C; --label-bg: linear-gradient(90deg, #2B0909, #B91C1C); --coin-filter: grayscale(0.4) sepia(1) hue-rotate(-52deg) saturate(4.8) brightness(0.45) contrast(1.65); --coin-pos: 55% 40%; --coin-zoom: 1.15; }
   .tier-tech { --slab-color: #E2E8F0; --label-bg: linear-gradient(90deg, #0F172A, #475569); --coin-filter: grayscale(1) brightness(1.32) contrast(1.25); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-court { --slab-color: #D4AF37; --label-bg: linear-gradient(45deg, #000000 0%, #FFABAB 100%); --coin-filter: sepia(1) hue-rotate(-48deg) saturate(2.4) brightness(0.95); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-appeals { --slab-color: #FF0000; --label-bg: linear-gradient(90deg, #000000 0%, #6B0000 55%, #DC2626 100%); --coin-filter: grayscale(0.4) sepia(1) hue-rotate(-52deg) saturate(4.2) brightness(0.68) contrast(1.55); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
+  .tier-appeals { --slab-color: #FF0000; --label-bg: linear-gradient(90deg, #000000 0%, #6B0000 55%, #DC2626 100%); --coin-filter: grayscale(0.4) sepia(1) hue-rotate(-52deg) saturate(5.5) brightness(0.75) contrast(1.75); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
 
 
 </style> 
@@ -329,7 +329,7 @@
 </div>
 <script>
 const lights = document.querySelector('.stage-lights');
-let angle = -8, dir = 0.08;
+let angle = -8, dir = 0.28;
 function sweepLights() {
     angle += dir;
     if (angle > 8 || angle < -8) dir *= -1;
