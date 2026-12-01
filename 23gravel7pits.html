@@ -5,18 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-    .stage-lights {
+      .stage-lights {
     position: fixed;
     top: -120px;
     left: -15%;
     width: 130%;
     height: 115vh;
     pointer-events: none;
-    z-index: 2;
-    mix-blend-mode: screen;
+    z-index: 0;
     background:
-      conic-gradient(from 156deg at 25% 0%, transparent 0deg, rgba(255, 224, 140, 0.22) 15deg, transparent 30deg),
-      conic-gradient(from 174deg at 75% 0%, transparent 0deg, rgba(255, 224, 140, 0.22) 15deg, transparent 30deg);
+      conic-gradient(from 156deg at 25% 0%, transparent 0deg, rgba(255, 224, 140, 0.24) 15deg, transparent 30deg),
+      conic-gradient(from 174deg at 75% 0%, transparent 0deg, rgba(255, 224, 140, 0.24) 15deg, transparent 30deg);
     filter: blur(18px);
     transform-origin: 50% 0%;
   }
@@ -330,7 +329,7 @@
 </div>
 <script>
 const lights = document.querySelector('.stage-lights');
-let angle = -8, dir = 0.14;
+let angle = -8, dir = 0.10;
 function sweepLights() {
     angle += dir;
     if (angle > 8 || angle < -8) dir *= -1;
