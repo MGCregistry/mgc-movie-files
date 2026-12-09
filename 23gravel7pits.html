@@ -106,8 +106,13 @@
   .slab-info h2 { font-size: 17px; font-weight: 800; color: #fff; margin: 0 0 4px 0; }
   .slab-info p { font-size: 14px; color: #cbd5e1; margin: 0 0 6px 0; }
   .slab-featured { font-size: 13px; font-weight: 700; color: var(--slab-color); }
-  .tier-ms70 { --slab-color: #FFF8DC; --label-bg: linear-gradient(90deg, #D4AF37, #F5E6A3); transform: translate3d(var(--coin-x, 0px), var(--coin-y, 0px), 0) scale(var(--coin-zoom, 1.15), var(--coin-sy, var(--coin-zoom, 1.15))) !important;
+  .tier-ms70 { --slab-color: #FFF8DC; --label-bg: linear-gradient(90deg, #D4AF37, #F5E6A3); --coin-filter: none; --coin-x: -1.5px; --coin-y: +0.8px; --coin-zoom: 1.14; }
   .tier-au { --slab-color: #CBD5E1; --label-bg: linear-gradient(90deg, #334155, #94A3B8); --coin-filter: none; --coin-x: -1.5px; --coin-y: +0.8px; --coin-zoom: 1.14; }
+  .tier-ms70 img,
+  .tier-au img {
+    width: 100.5% !important;
+    height: 100.5% !important;
+  }
   .tier-ms60 { --slab-color: #FFD700; --label-bg: linear-gradient(90deg, #E0BC00, #B89600, #F59E0B); --coin-filter: sepia(0.85) saturate(2.6) brightness(1.5) contrast(1.12); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-xf { --slab-color: #E07A3F; --label-bg: linear-gradient(90deg, #D17979, #FFB78C); --coin-filter: sepia(.45) hue-rotate(-16deg) saturate(1.95) brightness(1.24) contrast(1.16); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
   .tier-vf { --slab-color: #FF3B00; --label-bg: linear-gradient(90deg, #FF6B1A, #FF1011); --coin-filter: hue-rotate(-26deg) saturate(3.1) brightness(1.18) contrast(1.32); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
