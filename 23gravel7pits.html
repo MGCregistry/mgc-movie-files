@@ -1,346 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<style>
-      .stage-lights {
-    position: fixed;
-    top: -120px;
-    left: -15%;
-    width: 130%;
-    height: 115vh;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      conic-gradient(from 156deg at 25% 0%, transparent 0deg, rgba(255, 224, 140, 0.24) 15deg, transparent 30deg),
-      conic-gradient(from 174deg at 75% 0%, transparent 0deg, rgba(255, 224, 140, 0.24) 15deg, transparent 30deg);
-    filter: blur(18px);
-    transform-origin: 50% 0%;
-  }
-  .mgc-shell {
-    position: relative;
-    z-index: 1;
-    max-width: 680px;
-    margin: 0 auto;
-  }
-
-  .coin-capsule {
-    position: relative;
-    flex-shrink: 0;
-    width: 76px;
-    height: 76px;
-    min-width: 76px;
-    min-height: 76px;
-    border-radius: 50%;
-    overflow: hidden;
-    padding: 5px;
-    background: #0d1017;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .coin-capsule::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(
-      from 33deg,
-      rgba(241, 245, 249, 0.92) 0deg 24deg,
-      transparent 24deg 90deg,
-      rgba(241, 245, 249, 0.92) 90deg 114deg,
-      transparent 114deg 180deg,
-      rgba(241, 245, 249, 0.92) 180deg 204deg,
-      transparent 204deg 270deg,
-      rgba(241, 245, 249, 0.92) 270deg 294deg,
-      transparent 294deg 360deg
-    );
-    -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%);
-    mask: radial-gradient(circle, transparent 58%, #000 60%);
-    pointer-events: none;
-    z-index: 3;
-  }
-  .coin-capsule::after {
-    border-left-color: rgba(241, 245, 249, 0.85);
-    border-right-color: rgba(241, 245, 249, 0.85);
-    transform: rotate(45deg);
-  }
-     .coin-disc {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    transform: translate(var(--coin-x, 0px), var(--coin-y, 0px)) scale(var(--coin-zoom, 1.12));
-    display: block;
-    filter: var(--coin-filter, none);
-  }
-
-  html {
-    background: #050507 !important;
-  }
-  body {
-    min-height: 100vh;
-    margin: 0;
-    padding: 16px 14px 48px 14px;
-    color: #f4f4f6;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #050507 !important;
-    background-image:
-      radial-gradient(280px 420px at 22% 0px, rgba(255, 224, 140, 0.28), transparent 75%),
-      radial-gradient(280px 420px at 78% 0px, rgba(255, 224, 140, 0.28), transparent 75%),
-      radial-gradient(circle at 50% 0px, #241c10 0%, #0d0d12 520px, #050507 1100px) !important;
-  }
-  .mgc-shell { max-width: 680px; margin: 0 auto; }
-  .hero-card { background: transparent; border: none; padding: 8px 4px 18px 4px; margin-bottom: 12px; text-align: center; }
-  .hero-banner { width: 100%; border-radius: 10px; margin-bottom: 12px; }
-  .hero-title { font-size: 24px; font-weight: 900; color: #FFD700; margin-bottom: 6px; }
-  .hero-sub { font-size: 15px; font-weight: 700; color: #e5e7eb; margin-bottom: 10px; }
-  .hero-desc { font-size: 14px; color: #cbd5e1; text-align: left; }
-  a.pcgs-slab { display: block; text-decoration: none; color: inherit; background: #121318; border: 2px solid var(--slab-color); border-radius: 14px; margin-bottom: 16px; overflow: hidden; }
-  .slab-label { background: var(--label-bg); color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; font-weight: 900; font-size: 13px; }
-  .slab-grade-pill { background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 6px; font-size: 12px; }
-  .slab-body { display: flex; align-items: center; gap: 14px; padding: 14px; min-height: 112px; }
-  .slab-info h2 { font-size: 17px; font-weight: 800; color: #fff; margin: 0 0 4px 0; }
-  .slab-info p { font-size: 14px; color: #cbd5e1; margin: 0 0 6px 0; }
-  .slab-featured { font-size: 13px; font-weight: 700; color: var(--slab-color); }
-  .tier-ms70 { --slab-color: #FFF8DC; --label-bg: linear-gradient(90deg, #D4AF37, #F5E6A3); --coin-filter: none; --coin-x: -1.5px; --coin-y: +0.8px; --coin-zoom: 1.14; }
-  .tier-au { --slab-color: #CBD5E1; --label-bg: linear-gradient(90deg, #334155, #94A3B8); --coin-filter: none; --coin-x: -1.5px; --coin-y: +0.8px; --coin-zoom: 1.14; }
-   .tier-ms70 .coin-capsule,
-  .tier-au .coin-capsule {
-    box-shadow: inset 0 0 0 2.5px #FFFFFF, 0 4px 12px rgba(0, 0, 0, 0.45) !important;
-  }
-  .tier-ms60 { --slab-color: #FFD700; --label-bg: linear-gradient(90deg, #E0BC00, #B89600, #F59E0B); --coin-filter: sepia(0.85) saturate(2.6) brightness(1.5) contrast(1.12); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-xf { --slab-color: #E07A3F; --label-bg: linear-gradient(90deg, #D17979, #FFB78C); --coin-filter: sepia(.45) hue-rotate(-16deg) saturate(1.95) brightness(1.24) contrast(1.16); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-vf { --slab-color: #FF3B00; --label-bg: linear-gradient(90deg, #FF6B1A, #FF1011); --coin-filter: hue-rotate(-26deg) saturate(3.1) brightness(1.18) contrast(1.32); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-f { --slab-color: #3B82F6; --label-bg: linear-gradient(90deg, #1E3A8A, #2563EB); --coin-filter: sepia(1) hue-rotate(178deg) saturate(3.4) brightness(1.05) contrast(1.38); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-g { --slab-color: #22C55E; --label-bg: linear-gradient(90deg, #14532D, #16A34A); --coin-filter: sepia(1) hue-rotate(115deg) saturate(3.2) brightness(1.05) contrast(1.38); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-po1 { --slab-color: #B91C1C; --label-bg: linear-gradient(90deg, #2B0909, #B91C1C); --coin-filter: grayscale(0.4) sepia(1) hue-rotate(-52deg) saturate(4.8) brightness(0.45) contrast(1.65); --coin-pos: 55% 40%; --coin-zoom: 1.15; }
-  .tier-tech { --slab-color: #E2E8F0; --label-bg: linear-gradient(90deg, #0F172A, #475569); --coin-filter: grayscale(1) brightness(1.32) contrast(1.25); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-court { --slab-color: #D4AF37; --label-bg: linear-gradient(45deg, #000000 0%, #FFABAB 100%); --coin-filter: sepia(1) hue-rotate(-48deg) saturate(2.4) brightness(0.95); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-  .tier-appeals { --slab-color: #FF0000; --label-bg: linear-gradient(90deg, #000000 0%, #6B0000 55%, #DC2626 100%); --coin-filter: grayscale(0.4) sepia(1) hue-rotate(-52deg) saturate(5.5) brightness(0.75) contrast(1.75); --coin-pos: 51% 50%; --coin-zoom: 1.15; }
-
-
-</style> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVGC — Music Video Grading Consensus™ | 70-Point Registry</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #161822 0%, #07080C 65%, #030406 100%);
+      color: #F3F4F6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px 14px 60px;
+      text-align: center;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .coin-hero {
+      width: 100%; max-width: 440px; border-radius: 18px;
+      border: 2px solid #D4AF37; box-shadow: 0 10px 35px rgba(212,175,55,0.28);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(22px, 5vw, 32px); font-weight: 900; letter-spacing: 1px;
+      color: #FFD338; margin-bottom: 6px;
+    }
+    .sub { color: #9CA3AF; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+    .notice {
+      background: rgba(255, 211, 56, 0.08); border: 1.5px solid #FFD338;
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 26px;
+      font-size: 13.5px; line-height: 1.45; color: #FDE68A; text-align: left;
+    }
+    .notice strong { color: #FFD338; display: block; margin-bottom: 4px; font-size: 14px; }
+    .tier-head {
+      margin: 28px 0 12px; padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 16px; font-weight: 900; letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .btn-stack { display: flex; flex-direction: column; gap: 11px; }
+    .mv-btn {
+      display: block; width: 100%; text-decoration: none;
+      font-weight: 900; letter-spacing: 0.7px; padding: 14px 12px;
+      font-size: clamp(12px, 3.3vw, 15.5px);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+    .mv-btn:hover { transform: scale(0.985); filter: brightness(1.15); }
+    .footer {
+      margin-top: 42px; font-size: 13px; color: #9CA3AF;
+    }
+    .footer a { color: #FFD338; text-decoration: none; font-weight: 700; }
+  </style>
 </head>
 <body>
-<div class="stage-lights"></div>
-  <div class="mgc-shell">
- <div class="hero-card">
-    <img src="images/mgclogo.JPG" alt="MGC High Court Banner" class="hero-banner">
-    <div class="hero-title">MGC MOVIE GRADING CONSENSUS™</div>
-    <div class="hero-sub">The World's Only Objective, Numismatic Film Registry</div>
-    <p class="hero-desc">The ultimate standard for public movie reviews, scores, and cinematic tracking. We treat cinema like rare, uncirculated coinage. Every film is examined under a 5x lens for pacing imperfections, narrative inconsistencies, structural fragmentation, technical execution, acting performance, and historical accuracy. Here, the definitive grade is forged through intense community consensus, rigorous reviews, and public debate.</p>
+<div class="wrap">
+  <img class="coin-hero" src="images/mvgclogo.png" alt="MVGC Music Video Grading Consensus">
+  <h1>MVGC — 70-POINT REGISTRY</h1>
+  <div class="sub">The World's Only Objective, Numismatic Music Video Registry</div>
+
+  <div class="notice">
+    <strong>⚠ WE GRADE THE VIDEO, NOT THE SONG:</strong>
+    All-time classic tracks often land in the Gravel Pits (G-2 to VG-10) or Basal Floor (PO-1) due to low-budget lighting, rushed cuts, or static album-cover uploads—while lesser-known tracks achieve MS-70 visual masterpieces. Here, the camera takes the stand, not the recording studio.
   </div>
 
-  <a href="https://mgcmovies.com/ms70/" class="pcgs-slab tier-ms70">
-    <div class="slab-label">
-      <span>🏛 THE PRISTINE VAULT</span>
-      <span class="slab-grade-pill">MGC MS-70</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-<img src="images/mgcbrilliant.jpg" alt="MGC Coin" class="coin-disc">
-     </div>
-      <div class="slab-info">
-        <h2>Sovereign Pristine Standard</h2>
-        <p>The ultimate standard of flawless, premier filmmaking. Zero structural defects, immaculate narrative luster, and pristine execution under the 5x lens.</p>
-        <div class="slab-featured">➔ ENTER PRISTINE VAULT</div>
-      </div>
-    </div>
-  </a>
-
-  <a href="https://mgcmovies.com/mint/" class="pcgs-slab tier-ms60">
-    <div class="slab-label">
-      <span>💎 MINT STATE REGISTRY</span>
-      <span class="slab-grade-pill">MS-60 TO MS-69</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/mintstate.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>Brilliant Uncirculated Vault</h2>
-        <p>The premier standard of near-flawless cinema. Films in this classification exhibit exceptional narrative luster, monumental striking power, and elite technical execution under the strict 5x magnifying lens. Structural defects, pacing scuffs, or performance inconsistencies are microscopic.</p>
-        <div class="slab-featured">➔ ENTER MINT STATE VAULT</div>
-      </div>
-    </div>
-  </a>
-
-  <a href="https://mgcmovies.com/au/" class="pcgs-slab tier-au">
-    <div class="slab-label">
-      <span>🥈 ABOUT UNCIRCULATED</span>
-      <span class="slab-grade-pill">AU-50 TO AU-58</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/aucoin.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>About Uncirculated Register</h2>
-        <p>High-end cinema with stellar acting performances, though exhibiting minor localized flaws. Films in this tier look pristine at first glance, but close inspection under the 5x magnifying lens reveals slight second-act pacing scuffs, minor structural fragmentation, or tracking inconsistencies.</p>
-        <div class="slab-featured">➔ ENTER AU REGISTRY</div>
-      </div>
-    </div>
-  </a>
-
-  <a href="https://mgcmovies.com/xf/" class="pcgs-slab tier-xf">
-    <div class="slab-label">
-      <span>🎬 EXTREMELY FINE</span>
-      <span class="slab-grade-pill">XF-40 TO XF-45</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/extra.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>Extremely Fine Register</h2>
-        <p>Solid, high-grade cinematic workhorses exhibiting rock-solid, highly professional acting performances and intense narrative drive. While looking pristine to the casual viewer, close inspection under the 5x magnifying lens reveals light circulation wear in the form of predictable third-act tropes, minor pacing scuffs, or slight structural editing fatigue.</p>
-        <div class="slab-featured">➔ ENTER XF REGISTRY</div>
-      </div>
-    </div>
-  </a>
-  
-  <a href="https://mgcmovies.com/veryf/" class="pcgs-slab tier-vf">
-    <div class="slab-label">
-      <span>🏎 VERY FINE</span>
-      <span class="slab-grade-pill">VF-20 TO VF-37</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/veryfine.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>Very Fine Register</h2>
-        <p>Solid, crowd-pleasing cinema with strong entertainment value and memorable moments, though visible wear shows across the runtime. Like a Very Fine coin showing moderate high-point friction from honest circulation, these films feature noticeable pacing dips, formulaic beats, or rough script edges—yet still deliver an enjoyable watch worth revisiting.</p>
-        <div class="slab-featured">➔ ENTER VF REGISTRY</div>
-      </div>
-    </div>
-  </a>
-
-    <a href="https://mgcmovies.com/fine/" class="pcgs-slab tier-f">
-    <div class="slab-label">
-      <span>🎬 FINE</span>
-      <span class="slab-grade-pill">F-12 TO F-15</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/fine.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>Fine Register</h2>
-        <p>Passing cinematic entertainment with noticeable structural wear, script cuts, and flat performances.</p>
-        <div class="slab-featured">➔ ENTER FINE REGISTRY</div>
-      </div>
-    </div>
-  </a>
-
-    <a href="https://mgcmovies.com/g/" class="pcgs-slab tier-g">
-    <div class="slab-label">
-      <span>🧱 GOOD TO VERY GOOD</span>
-      <span class="slab-grade-pill">G-4 TO VG-10</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/good.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>Good Registry</h2>
-        <p>Highly circulated cinema with major structural defects, heavy narrative fragmentation, and significant acting fatigue.</p>
-        <div class="slab-featured">➔ ENTER GOOD REGISTRY</div>
-      </div>
-    </div>
-  </a>
-
-    <a href="https://mgcmovies.com/p/" class="pcgs-slab tier-po1">
-    <div class="slab-label">
-      <span>🚨 BASAL STATE FLOOR</span>
-      <span class="slab-grade-pill">MGC PO-1</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/nailgunmassacre3.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>Poor Registry (Nail Gun Massacre P-1)</h2>
-        <p>Absolute bottom-of-the-barrel cinematic scrap metal. Total structural corrosion with unreadable narrative details and catastrophic execution.</p>
-        <div class="slab-featured">➔ ENTER BASEL POOR REGISTRY</div>
-      </div>
-    </div>
-  </a>
-
-    <a href="https://mgcmovies.com/technical/" class="pcgs-slab tier-tech">
-    <div class="slab-label">
-      <span>🛠🎛 TECHNICAL REGISTRY</span>
-      <span class="slab-grade-pill">TECHNICAL-70 (C,HC,HG-70)</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/technical.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>Technical Registry</h2>
-        <p>The absolute standard for specialized cinematic execution. Celebrating elite titles that achieve "Top Pop" status by maximizing the limits of film technology.</p>
-        <div class="slab-featured">➔ ENTER TECHNICAL REGISTRY</div>
-      </div>
-    </div>
-  </a>
-
-    <a href="https://mgcmovies.com/cases/" class="pcgs-slab tier-court">
-    <div class="slab-label">
-      <span>⚖️ High Court of Cinematic Registry</span>
-      <span class="slab-grade-pill">CURRENT DOCKETS</span>
-    </div>
-    <div class="slab-body">
-      <div class="coin-capsule">
-        <img src="images/court.jpg" alt="MGC Coin" class="coin-disc">
-      </div>
-      <div class="slab-info">
-        <h2>🏛 MGC COURT OF APPEALS</h2>
-        <p>Welcome to the High Court of Cinematic Registry. To maintain absolute integrity and eliminate corporate grade inflation, every film submitted to the MGC is audited under a 5x lens by our anonymous, two-tier judicial council. We do not use arbitrary stars; we grade cinema using definitive, numismatic standards.</p>
-        <div class="slab-featured">➔ ENTER COURT OF APPEALS</div>
-      </div>
-    </div>
-  </a>
- <a href="https://mgcmovies.com/a/" class="pcgs-slab tier-appeals">
-  <div class="slab-label">
-    <span>📣 PUBLIC APPEALS CHAMBER</span>
-    <span class="slab-grade-pill">JURY VOTING OPEN</span>
+  <!-- MINT STATE: MS-70 to MS-60 -->
+  <div class="tier-head" style="color:#FFD700;">💎 Mint State Vault (MS-60 to MS-70)</div>
+  <div class="btn-stack">
+    <a class="mv-btn" href="ms/ms70/index.html" style="background:#0B0902;color:#FFE45E;border:8px solid #FFD700;border-radius:28px;">💎 MS-70 — SOVEREIGN PRISTINE MASTERPIECE</a>
+    <a class="mv-btn" href="ms/ms69/index.html" style="background:#0C0A03;color:#FFDF4D;border:7px solid #F7CA18;border-radius:27px;">💎 MS-69 — NEAR-PRISTINE GEM SPECIMEN</a>
+    <a class="mv-btn" href="ms/ms68/index.html" style="background:#0D0B03;color:#FFD93B;border:7px solid #EAB800;border-radius:25px;">💎 MS-68 — CHOICE GEM MINT VIDEO</a>
+    <a class="mv-btn" href="ms/ms67/index.html" style="background:#0E0B04;color:#F8CE28;border:6px solid #DFA900;border-radius:24px;">💎 MS-67 — SUPERB GEM UNCIRCULATED</a>
+    <a class="mv-btn" href="ms/ms66/index.html" style="background:#0F0C04;color:#F0C419;border:6px solid #D49B00;border-radius:23px;">💎 MS-66 — GEM UNCIRCULATED STRIKE</a>
+    <a class="mv-btn" href="ms/ms65/index.html" style="background:#100D05;color:#E6B800;border:5px solid #C88E00;border-radius:22px;">💎 MS-65 — CHOICE UNCIRCULATED</a>
+    <a class="mv-btn" href="ms/ms64/index.html" style="background:#110D05;color:#DCAD00;border:5px solid #BC8200;border-radius:21px;">💎 MS-64 — SELECT MINT STATE</a>
+    <a class="mv-btn" href="ms/ms63/index.html" style="background:#120E06;color:#D2A300;border:4px solid #B07700;border-radius:20px;">💎 MS-63 — MINT STATE STRIKE</a>
+    <a class="mv-btn" href="ms/ms62/index.html" style="background:#130F06;color:#C89800;border:4px solid #A46D00;border-radius:19px;">💎 MS-62 — UNCIRCULATED LEDGER</a>
+    <a class="mv-btn" href="ms/ms61/index.html" style="background:#141007;color:#BE8E00;border:4px solid #986300;border-radius:18px;">💎 MS-61 — BASE MINT STATE</a>
+    <a class="mv-btn" href="ms/ms60/index.html" style="background:#151008;color:#B48400;border:3px solid #8C5A00;border-radius:17px;">💎 MS-60 — UNCIRCULATED FLOOR</a>
   </div>
-  <div class="slab-body">
-    <div class="coin-capsule">
-      <img src="images/appeals.jpg" alt="MGC Appeals Coin" class="coin-disc">
-    </div>
-    <div class="slab-info">
-      <h2>Challenge an MGC Ruling</h2>
-      <p>Disagree with a Lower Court or Mint State grade under the 5x lens? Submit your appeal brief to the High Court gallery.</p>
-      <div class="slab-featured">👉 📣 🗳️ PUBLIC APPEALS</div>
-    </div>
-  </div>
-</a>
 
-   
- 
-<div class="photo-stack">
-<img src="images/IMG_0240.jpeg" alt="MGC Judicial Gavel" style="width: 100%; max-width: 480px; display: block; margin: 24px auto 14px auto; border: 2px solid #FFD700; border-radius: 10px;">
-</div>
-<p style="text-align: center; font-size: 14px; color: #9ca3af; margin-top: 15px;">• © 2026 MOVIE GRADING CONSENSUS. All Sovereign Rights Reserved.</p>
-  <p style="text-align: center; margin-top: 8px;">
-  <a href="https://mgcmovies.com" style="color: #FFD700; text-decoration: none; font-weight: bold; font-size: 14px; letter-spacing: 0.05em;">mgcmovies.com</a>
-</p>
-</div>
-<script>
-const lights = document.querySelector('.stage-lights');
-let angle = -8, dir = 0.08;
-function sweepLights() {
-    angle += dir;
-    if (angle > 8 || angle < -8) dir *= -1;
-    lights.style.transform = `translate3d(0,0,0) rotate(${angle}deg) scale(1.05)`;
-    requestAnimationFrame(sweepLights);
-}
-if (lights) sweepLights();
-</script>
-</body>
-</html>
+  <!-- ABOUT UNCIRCULATED: AU-59 to AU-50 -->
+  <div class="tier-head" style="color:#E5E7EB;">🥈 About Uncirculated Register (AU-50 to AU-59)</div>
+  <div class="btn-stack">
+    <a class="mv-btn" href="au/au59/index.html" style="background:#0B0D10;color:#F9FAFB;border:5px solid #E5E7EB;border-radius:20px;">🥈 AU-59 — MINT STATE CROSSOVER</a>
+    <a class="mv-btn" href="au/au58/index.html" style="background:#0B0D10;color:#F3F4F6;border:5px solid #D1D5DB;border-radius:19px;">🥈 AU-58 — CHOICE ABOUT UNCIRCULATED</a>
+    <a class="mv-btn" href="au/au57/index.html" style="background:#0C0E11;color:#E5E7EB;border:4px solid #C4C9D1;border-radius:19px;">🥈 AU-57 — HIGH-LUSTER AU</a>
+    <a class="mv-btn" href="au/au56/index.html" style="background:#0C0E11;color:#DCE0E6;border:4px solid #B6BDC7;border-radius:18px;">🥈 AU-56 — SELECT AU</a>
+    <a class="mv-btn" href="au/au55/index.html" style="background:#0D0F12;color:#D1D5DB;border:4px solid #A8B0BC;border-radius:18px;">🥈 AU-55 — MID-GRADE AU</a>
+    <a class="mv-btn" href="au/au54/index.html" style="background:#0D0F12;color:#C7CCD4;border:3px solid #9CA3AF;border-radius:17px;">🥈 AU-54 — CIRCULATED LUSTER</a>
+    <a class="mv-btn" href="au/au53/index.html" style="background:#0E1013;color:#BCC2CC;border:3px solid #8F97A4;border-radius:17px;">🥈 AU-53 — LIGHT PACING WEAR</a>
+    <a class="mv-btn" href="au/au52/index.html" style="background:#0E1013;color:#B2B8C2;border:3px solid #828A97;border-radius:16px;">🥈 AU-52 — MINOR EDIT SCUFFS</a>
+    <a class="mv-btn" href="au/au51/index.html" style="background:#0F1114;color:#A8AEB8;border:3px solid #757D8A;border-radius:16px;">🥈 AU-51 — ENTRY AU</a>
+    <a class="mv-btn" href="au/au50/index.html" style="background:#0F1114;color:#9CA3AF;border:3px solid #6B7280;border-radius:15px;">🥈 AU-50 — ABOUT UNCIRCULATED FLOOR</a>
+  </div>
+
+  <!-- EXTREMELY FINE: XF-49 to XF-40 -->
+  <div class="tier-head" style="color:#F59E0B;">🎬 Extremely Fine Register (XF-40 to XF-49)</div>
+  <div class="btn-stack">
+    <a class="mv-btn" href="xf/xf49/index.html" style="background:#120B06;color:#FDBA74;border:5px solid #EA580C;border-radius:18px;">🎬 XF-49 — AU THRESHOLD SPECIMEN</a>
+    <a class="mv-btn" href="xf/xf48/index.html" style="background:#120B06;color:#FBB064;border:4px solid #DF530B;border-radius:17px;">🎬 XF-48 — CHOICE EXTREMELY FINE</a>
+    <a class="mv-btn" href="xf/xf47/index.html" style="background:#120B06;color:#F8A555;border:4px solid #D44E0A;border-radius:17px;">🎬 XF-47 — SHARP WORKHORSE</a>
+    <a class="mv-btn" href="xf/xf46/index.html" style="background:#120B06;color:#F59B47;border:4px solid #C94909;border-radius:16px;">🎬 XF-46 — SELECT XF</a>
+    <a class="mv-btn" href="xf/xf45/index.html" style="background:#110A06;color:#F0903A;border:3px solid #BE4408;border-radius:16px;">🎬 XF-45 — CHOICE XF STANDARD</a>
+    <a class="mv-btn" href="xf/xf44/index.html" style="background:#110A06;color:#EA862E;border:3px solid #B23F08;border-radius:15px;">🎬 XF-44 — SOLID STUDIO CUT</a>
+    <a class="mv-btn" href="xf/xf43/index.html" style="background:#110A06;color:#E37C24;border:3px solid #A63A07;border-radius:15px;">🎬 XF-43 — LIGHT TROPE WEAR</a>
+    <a class="mv-btn" href="xf/xf42/index.html" style="background:#100A06;color:#DC721C;border:3px solid #9A3507;border-radius:14px;">🎬 XF-42 — MID-TIER XF</a>
+    <a class="mv-btn" href="xf/xf41/index.html" style="background:#100A06;color:#D46816;border:3px solid #8E3106;border-radius:14px;">🎬 XF-41 — ENTRY XF</a>
+    <a class="mv-btn" href="xf/xf40/index.html" style="background:#100A06;color:#CC5F12;border:2px solid #822C06;border-radius:13px;">🎬 XF-40 — EXTREMELY FINE FLOOR</a>
+  </div>
+
+
+  <div class="tier-head" style="color:#2DD4BF;">🏎 Very Fine Register (VF-20 to VF-39)</div>
+  <div class="btn-stack">
+    <a class="mv-btn" href="vf/vf39/index.html" style="background:#041211;color:#5EEAD4;border:4px solid #14B8A6;border-radius:16px;">🏎 VF-39 — XF CROSSOVER</a>
+    <a class="mv-btn" href="vf/vf38/index.html" style="background:#041211;color:#55E3CC;border:4px solid #13B09E;border-radius:16px;">🏎 VF-38 — HIGH VERY FINE</a>
+    <a class="mv-btn" href="vf/vf37/index.html" style="background:#041211;color:#4CDCC4;border:4px solid #12A896;border-radius:15px;">🏎 VF-37 — UPPER VF</a>
+    <a class="mv-btn" href="vf/vf36/index.html" style="background:#041110;color:#44D4BC;border:3px solid #11A08E;border-radius:15px;">🏎 VF-36 — STRONG HOOK VF</a>
+    <a class="mv-btn" href="vf/vf35/index.html" style="background:#041110;color:#3CCCB4;border:3px solid #109886;border-radius:15px;">🏎 VF-35 — CHOICE VERY FINE</a>
+    <a class="mv-btn" href="vf/vf34/index.html" style="background:#041110;color:#35C4AC;border:3px solid #0F907E;border-radius:14px;">🏎 VF-34 — SOLID ROTATION</a>
+    <a class="mv-btn" href="vf/vf33/index.html" style="background:#04100F;color:#2EBCA4;border:3px solid #0E8877;border-radius:14px;">🏎 VF-33 — MID-UPPER VF</a>
+    <a class="mv-btn" href="vf/vf32/index.html" style="background:#04100F;color:#28B49C;border:3px solid #0E806F;border-radius:14px;">🏎 VF-32 — STANDARD VF</a>
