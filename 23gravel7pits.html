@@ -79,16 +79,10 @@
     }
 
     .manifesto {
-      background: rgba(17, 19, 27, 0.88);
-      border: 1px solid rgba(255, 211, 56, 0.28);
-      border-radius: 18px;
-      padding: 22px 24px;
-      margin: 0 auto 30px;
-      line-height: 1.65;
-      color: var(--muted);
-      font-size: 0.98rem;
-      backdrop-filter: blur(6px);
-    }
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
     .manifesto strong { color: #ffffff; }
     .manifesto .highlight { color: var(--gold); font-weight: 800; }
     .manifesto .feel-quote {
@@ -109,21 +103,14 @@
     }
 
     .vault-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-decoration: none;
-      color: #ffffff;
-      background: rgba(18, 21, 31, 0.92);
-      padding: 16px 22px;
-      transition: transform 0.16s ease, background 0.16s ease;
-      text-align: left;
-    }
-    .vault-btn:hover {
-      transform: translateY(-2px);
-      background: rgba(28, 32, 46, 0.98);
-    }
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.vault-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
 
     .btn-left { display: flex; flex-direction: column; gap: 3px; }
     .btn-title { font-weight: 900; font-size: 1.06rem; letter-spacing: 0.03em; }
